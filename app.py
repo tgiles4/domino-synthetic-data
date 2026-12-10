@@ -159,12 +159,13 @@ def review_transaction(_clicks):
         "channel": transaction["channel"],
     }
     try:
+        # Model access tokens are deprecated. Commented out.
         response = requests.post(
             os.environ["MODEL_ENDPOINT_URL"],
-            auth=(
-                os.environ["MODEL_ACCESS_TOKEN"],
-                os.environ["MODEL_ACCESS_TOKEN"],
-            ),
+            # auth=(
+            #     os.environ["MODEL_ACCESS_TOKEN"],
+            #     os.environ["MODEL_ACCESS_TOKEN"],
+            # ),
             json={"data": payload},
             timeout=15,
         )
