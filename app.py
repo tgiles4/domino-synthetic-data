@@ -118,7 +118,8 @@ def transaction_volume_figure(color_scheme="light"):
 def endpoint_error() -> str | None:
     missing = [
         name
-        for name in ("MODEL_ENDPOINT_URL", "MODEL_ACCESS_TOKEN")
+        # Removed check for Model Access Token
+        for name in ("MODEL_ENDPOINT_URL",)
         if not os.environ.get(name)
     ]
     return f"Configure these Project variables: {', '.join(missing)}" if missing else None
