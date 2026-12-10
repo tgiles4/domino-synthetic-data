@@ -11,6 +11,10 @@ import plotly.graph_objects as go
 import requests
 from dash import ALL, Dash, Input, Output, State, callback, ctx, dcc, html
 
+# Fix for enabling react 19 in Dash 4.5
+import dash
+dash._dash_renderer._set_react_version("19.2.4")
+
 dmc.pre_render_color_scheme()
 
 DATASET_DIR = Path(
