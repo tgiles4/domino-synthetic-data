@@ -119,7 +119,7 @@ def endpoint_error() -> str | None:
     missing = [
         name
         # Removed check for Model Access Token
-        for name in ("MODEL_ENDPOINT_URL",)
+        for name in ("MODEL_ENDPOINT_URL", "MODEL_ACCESS_TOKEN")
         if not os.environ.get(name)
     ]
     return f"Configure these Project variables: {', '.join(missing)}" if missing else None
@@ -167,10 +167,10 @@ def review_transaction(_clicks):
         # Model access tokens are deprecated. Commented out.
         response = requests.post(
             os.environ["MODEL_ENDPOINT_URL"],
-            # auth=(
-            #     os.environ["MODEL_ACCESS_TOKEN"],
-            #     os.environ["MODEL_ACCESS_TOKEN"],
-            # ),
+            auth=(
+                os.environ["MODEL_ACCESS_TOKEN"],
+                os.environ["MODEL_ACCESS_TOKEN"],
+            ),
             json={"data": payload},
             timeout=15,
         )
