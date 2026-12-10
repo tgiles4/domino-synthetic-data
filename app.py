@@ -335,7 +335,7 @@ app.layout = dmc.MantineProvider(
                             span={"base": 12, "md": 4},
                         ),
                     ],
-                    gutter="lg",
+                    gap="lg",
                 ),
             ],
             gap="lg",
