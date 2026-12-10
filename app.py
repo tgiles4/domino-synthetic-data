@@ -176,7 +176,9 @@ def review_transaction(_clicks):
         )
         response.raise_for_status()
         result = response.json()["result"]
-    except (requests.RequestException, KeyError, ValueError):
+    except (requests.RequestException, KeyError, ValueError) as e:
+        # Flush the error to see what's happening
+        print(f"Scoring failed: {e!r}", flush=True)
         return (
             dmc.Alert(
                 "The endpoint did not return a score. Check its status and App logs.",
